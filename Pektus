@@ -1,0 +1,32 @@
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.metrics import confusion_matrix, classification_report, accuracy_score
+
+# Data
+predictions = [0, 0, 1, 1, 0, 0, 2, 2, 1, 0]
+ground_truth = [0, 1, 1, 1, 1, 0, 2, 2, 2, 2]
+class_names = ['cat', 'dog', 'squirrel']
+
+# Calculate and print the confusion matrix
+cm = confusion_matrix(ground_truth, predictions)
+print("Confusion Matrix:")
+print(cm)
+print("\n")
+
+# Calculate and print the classification report
+report = classification_report(ground_truth, predictions, target_names=class_names)
+print("Classification Report:")
+print(report)
+
+# Calculate and print the accuracy
+accuracy = accuracy_score(ground_truth, predictions)
+print(f"Accuracy: {accuracy:.2f}")
+
+# Plot the confusion matrix
+plt.figure(figsize=(8, 6))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues',
+            xticklabels=class_names, yticklabels=class_names)
+plt.title('Confusion Matrix')
+plt.ylabel('True Label')
+plt.xlabel('Predicted Label')
+plt.show()
